@@ -51,6 +51,9 @@ const identifySuspiciousPatternsFlow = ai.defineFlow(
   },
   async (input) => {
     const { output } = await identifySuspiciousPatternsPrompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('Không thể phân tích các mẫu nghi ngờ từ AI.');
+    }
+    return output;
   }
 );
