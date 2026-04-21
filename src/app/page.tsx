@@ -1,6 +1,7 @@
+
 "use client"
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { PowerShellDeobfuscator } from "@/lib/deobfuscator";
 import { CodeEditor } from "@/components/dashboard/code-editor";
@@ -28,6 +29,7 @@ export default function ScriptUnveilDashboard() {
   const [patterns, setPatterns] = useState<IdentifySuspiciousPatternsOutput>([]);
   const [threat, setThreat] = useState<AssessThreatLikelihoodOutput | null>(null);
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleDeobfuscate = async () => {
     if (!originalScript.trim()) {
@@ -37,11 +39,11 @@ export default function ScriptUnveilDashboard() {
 
     setIsProcessing(true);
     try {
-      // 1. Local deobfuscation
+      // 1. Giải mã cục bộ
       const cleanScript = PowerShellDeobfuscator.deobfuscate(originalScript);
       setDeobfuscatedScript(cleanScript);
 
-      // 2. GenAI Analysis
+      // 2. Phân tích bằng AI
       const identifiedPatterns = await identifySuspiciousPatterns({ deobfuscatedScript: cleanScript });
       setPatterns(identifiedPatterns);
 
@@ -71,8 +73,15 @@ export default function ScriptUnveilDashboard() {
     const reader = new FileReader();
     reader.onload = (event) => {
       setOriginalScript(event.target?.result as string || '');
+      toast({ title: "Đã tải tệp lên", description: `Tệp ${file.name} đã được tải thành công.` });
     };
     reader.readAsText(file);
+    // Reset input để có thể tải lên cùng một tệp sau khi xóa
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const triggerFileUpload = () => {
+    fileInputRef.current?.click();
   };
 
   const handleExport = () => {
@@ -81,7 +90,7 @@ export default function ScriptUnveilDashboard() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `deobfuscated_${new Date().getTime()}.ps1`;
+    a.download = `giai_ma_${new Date().getTime()}.ps1`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -106,7 +115,7 @@ export default function ScriptUnveilDashboard() {
               <h1 className="text-xl font-bold font-headline tracking-tighter text-foreground">
                 Script<span className="text-primary">Unveil</span>
               </h1>
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium">Phòng thủ PowerShell Thông minh</p>
+              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium">Phân tích PowerShell Thông minh</p>
             </div>
           </div>
           <div className="hidden md:flex items-center space-x-6">
@@ -117,7 +126,7 @@ export default function ScriptUnveilDashboard() {
             </nav>
             <div className="h-6 w-px bg-border" />
             <Button size="sm" className="bg-primary text-primary-foreground font-headline hover:opacity-90">
-              NÂNG CẤP PRO
+              PHIÊN BẢN PRO
             </Button>
           </div>
         </div>
@@ -127,16 +136,24 @@ export default function ScriptUnveilDashboard() {
         {/* Control Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-muted/20 p-4 rounded-2xl border border-primary/10">
           <div className="flex items-center space-x-3">
-            <label className="cursor-pointer">
-              <input type="file" className="hidden" accept=".ps1,.txt" onChange={handleFileUpload} />
-              <Button variant="outline" className="gap-2 border-primary/20 hover:border-primary">
-                <FileUp className="w-4 h-4" />
-                Tải lên mã nguồn
-              </Button>
-            </label>
+            <input 
+              type="file" 
+              ref={fileInputRef} 
+              className="hidden" 
+              accept=".ps1,.txt" 
+              onChange={handleFileUpload} 
+            />
+            <Button 
+              variant="outline" 
+              className="gap-2 border-primary/20 hover:border-primary"
+              onClick={triggerFileUpload}
+            >
+              <FileUp className="w-4 h-4" />
+              Tải lên mã nguồn
+            </Button>
             <Button variant="ghost" onClick={handleClear} className="gap-2 text-muted-foreground hover:text-destructive">
               <Trash2 className="w-4 h-4" />
-              Xóa
+              Xóa sạch
             </Button>
           </div>
           
@@ -166,7 +183,7 @@ export default function ScriptUnveilDashboard() {
               className="border-primary/20 hover:bg-primary/10"
             >
               <Download className="w-4 h-4 mr-2" />
-              Xuất tệp
+              Xuất tệp .ps1
             </Button>
           </div>
         </div>
@@ -174,14 +191,14 @@ export default function ScriptUnveilDashboard() {
         {/* Workspace Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 min-h-[500px]">
           <CodeEditor
-            label="Mã nguồn gốc (đã làm rối)"
-            placeholder="Dán mã nguồn PowerShell nghi ngờ vào đây..."
+            label="Mã nguồn gốc (Đã làm rối)"
+            placeholder="Dán mã nguồn PowerShell nghi ngờ hoặc tải tệp lên để bắt đầu..."
             value={originalScript}
             onChange={setOriginalScript}
           />
           <div className="relative group">
             <CodeEditor
-              label="Mã nguồn sau khi giải mã"
+              label="Kết quả giải mã"
               value={deobfuscatedScript}
               readOnly
               highlightPatterns={patterns}
@@ -191,7 +208,7 @@ export default function ScriptUnveilDashboard() {
                 <div className="text-center p-6 max-w-xs">
                   <Terminal className="w-12 h-12 mx-auto mb-4 text-muted-foreground opacity-30" />
                   <p className="text-muted-foreground text-sm">
-                    Kết quả xử lý sẽ xuất hiện tại đây sau khi phân tích.
+                    Mã nguồn sau khi giải mã sẽ hiển thị tại đây.
                   </p>
                 </div>
               </div>
@@ -200,8 +217,8 @@ export default function ScriptUnveilDashboard() {
               <div className="absolute inset-0 flex items-center justify-center bg-background/60 backdrop-blur-md rounded-lg z-10">
                 <div className="text-center">
                   <Loader2 className="w-12 h-12 mx-auto mb-4 text-primary animate-spin" />
-                  <p className="font-headline text-lg font-bold animate-pulse">ĐANG GIẢI MÃ...</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest mt-2">Áp dụng các thuật toán giải mã</p>
+                  <p className="font-headline text-lg font-bold animate-pulse uppercase">Đang bóc tách mã nguồn...</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-widest mt-2">Áp dụng các thuật toán giải mã nâng cao</p>
                 </div>
               </div>
             )}
@@ -212,7 +229,7 @@ export default function ScriptUnveilDashboard() {
         <section className="space-y-4">
           <div className="flex items-center gap-2">
             <Zap className="w-5 h-5 text-primary" />
-            <h2 className="text-xl font-headline font-bold">Thông tin chi tiết từ AI</h2>
+            <h2 className="text-xl font-headline font-bold">Kết luận từ AI</h2>
           </div>
           <AnalysisResults patterns={patterns} threat={threat} isLoading={isProcessing} />
         </section>
@@ -221,13 +238,13 @@ export default function ScriptUnveilDashboard() {
       {/* Footer */}
       <footer className="border-t border-border/60 py-8 bg-muted/10">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-muted-foreground text-xs font-medium">
-            © 2024 SCRIPTUNVEIL SECURE ANALYTICS. BẢO LƯU MỌI QUYỀN.
+          <div className="text-muted-foreground text-xs font-medium uppercase tracking-tighter">
+            © 2024 SCRIPTUNVEIL SECURE ANALYTICS. HỆ THỐNG PHÒNG THỦ FILELESS.
           </div>
           <div className="flex items-center space-x-6 text-xs font-bold font-headline uppercase tracking-widest text-muted-foreground">
             <a href="#" className="hover:text-primary transition-colors">Tài liệu</a>
-            <a href="#" className="hover:text-primary transition-colors">Truy cập API</a>
-            <a href="#" className="hover:text-primary transition-colors">Chính sách bảo mật</a>
+            <a href="#" className="hover:text-primary transition-colors">API</a>
+            <a href="#" className="hover:text-primary transition-colors">Quyền riêng tư</a>
           </div>
         </div>
       </footer>

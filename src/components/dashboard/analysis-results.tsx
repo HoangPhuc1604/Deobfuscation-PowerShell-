@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from 'react';
@@ -29,8 +30,8 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
       <Card className="border-dashed border-muted bg-transparent">
         <CardContent className="flex flex-col items-center justify-center py-12 text-muted-foreground">
           <Shield className="w-12 h-12 mb-4 opacity-20" />
-          <p className="font-headline text-lg">Đang chờ phân tích mã nguồn</p>
-          <p className="text-sm">Tải lên hoặc dán tệp PowerShell để bắt đầu giải mã.</p>
+          <p className="font-headline text-lg">Đang chờ phân tích</p>
+          <p className="text-sm">Hãy tải lên hoặc dán mã nguồn để AI bắt đầu làm việc.</p>
         </CardContent>
       </Card>
     );
@@ -73,7 +74,7 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
   const translateSeverity = (severity?: string) => {
     switch (severity) {
       case 'High': return 'Cao';
-      case 'Medium': return 'Trung bình';
+      case 'Medium': return 'T.Bình';
       case 'Low': return 'Thấp';
       default: return severity || '-';
     }
@@ -83,10 +84,10 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
     <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
       {/* Threat Summary */}
       <Card className="md:col-span-4 border-primary/20 bg-card overflow-hidden">
-        <CardHeader className="border-b border-border/50 bg-muted/10">
-          <CardTitle className="text-sm font-bold flex items-center gap-2">
+        <CardHeader className="border-b border-border/50 bg-muted/10 py-3">
+          <CardTitle className="text-xs font-bold flex items-center gap-2 uppercase tracking-widest">
             <Zap className="w-4 h-4 text-primary" />
-            ĐÁNH GIÁ MỐI ĐE DỌA
+            Đánh giá nguy cơ
           </CardTitle>
         </CardHeader>
         <CardContent className="pt-6">
@@ -98,12 +99,13 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
               )}>
                 {getThreatIcon(threat.threatLikelihood)}
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-tighter opacity-70">Khả năng</div>
+                  <div className="text-[10px] font-bold uppercase tracking-tighter opacity-70">Mức độ đe dọa</div>
                   <div className="text-xl font-headline font-bold leading-none">{translateThreatLevel(threat.threatLikelihood)}</div>
                 </div>
               </div>
-              <div className="text-sm text-muted-foreground leading-relaxed italic">
-                "{threat.explanation}"
+              <div className="text-sm text-muted-foreground leading-relaxed">
+                <span className="text-primary font-bold mr-1">Phân tích:</span>
+                {threat.explanation}
               </div>
             </div>
           )}
@@ -112,21 +114,21 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
 
       {/* Identified Patterns */}
       <Card className="md:col-span-8 border-primary/20 bg-card">
-        <CardHeader className="border-b border-border/50 bg-muted/10">
-          <CardTitle className="text-sm font-bold flex items-center gap-2">
+        <CardHeader className="border-b border-border/50 bg-muted/10 py-3">
+          <CardTitle className="text-xs font-bold flex items-center gap-2 uppercase tracking-widest">
             <AlertCircle className="w-4 h-4 text-accent" />
-            CÁC MẪU NGHI NGỜ ({patterns.length})
+            Dấu hiệu nghi ngờ ({patterns.length})
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
-          <div className="max-h-[300px] overflow-auto code-scrollbar">
+          <div className="max-h-[350px] overflow-auto code-scrollbar">
             <table className="w-full text-sm">
-              <thead className="bg-muted/50 sticky top-0 text-left text-xs text-muted-foreground uppercase tracking-wider">
+              <thead className="bg-muted/50 sticky top-0 text-left text-[10px] text-muted-foreground uppercase tracking-widest">
                 <tr>
-                  <th className="px-4 py-3">Mẫu</th>
+                  <th className="px-4 py-3">Mẫu lệnh</th>
                   <th className="px-4 py-3">Mức độ</th>
                   <th className="px-4 py-3">Dòng</th>
-                  <th className="px-4 py-3">Mô tả</th>
+                  <th className="px-4 py-3">Giải thích</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -135,20 +137,20 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
                     <td className="px-4 py-3 font-code text-accent text-xs"><code>{p.pattern}</code></td>
                     <td className="px-4 py-3">
                       <Badge variant="outline" className={cn(
-                        "text-[10px] font-bold",
-                        p.severity === 'High' ? 'border-destructive text-destructive' :
-                        p.severity === 'Medium' ? 'border-orange-500 text-orange-500' : 'border-accent text-accent'
+                        "text-[9px] font-bold py-0 h-5",
+                        p.severity === 'High' ? 'border-destructive text-destructive bg-destructive/5' :
+                        p.severity === 'Medium' ? 'border-orange-500 text-orange-500 bg-orange-500/5' : 'border-accent text-accent bg-accent/5'
                       )}>
                         {translateSeverity(p.severity)}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3 text-muted-foreground tabular-nums">{p.lineNumber || '-'}</td>
-                    <td className="px-4 py-3 text-muted-foreground text-xs">{p.description}</td>
+                    <td className="px-4 py-3 text-muted-foreground tabular-nums text-xs">{p.lineNumber || '-'}</td>
+                    <td className="px-4 py-3 text-muted-foreground text-xs leading-snug">{p.description}</td>
                   </tr>
                 )) : (
                   <tr>
-                    <td colSpan={4} className="px-4 py-8 text-center text-muted-foreground">
-                      Không tìm thấy mẫu nghi ngờ nào.
+                    <td colSpan={4} className="px-4 py-12 text-center text-muted-foreground italic">
+                      Không phát hiện dấu hiệu bất thường nào.
                     </td>
                   </tr>
                 )}
