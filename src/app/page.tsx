@@ -41,7 +41,6 @@ import {
 } from "@/components/ui/sidebar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { IdentifySuspiciousPatternsOutput } from "@/ai/flows/identify-suspicious-patterns";
 import type { AssessThreatLikelihoodOutput } from "@/ai/flows/assess-threat-likelihood";
 
