@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview Luồng Genkit đánh giá khả năng đe dọa của kịch bản PowerShell.
@@ -41,7 +40,7 @@ Các mẫu nghi ngờ:
 {{/each}}
 
 Nhiệm vụ:
-1. Xác định mức độ đe dọa: 'Low', 'Medium', 'High', 'Critical'.
+1. Xác định mức độ đe dọa: 'Low' (Thấp), 'Medium' (Trung bình), 'High' (Cao), 'Critical' (Nghiêm trọng).
 2. Cung cấp lời giải thích chi tiết bằng TIẾNG VIỆT, tham chiếu cụ thể đến các mẫu đã xác định.`,
 });
 

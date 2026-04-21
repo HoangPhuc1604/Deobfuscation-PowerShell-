@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview Luồng Genkit xác định các mẫu nghi ngờ trong mã PowerShell.
@@ -40,7 +39,7 @@ Mã nguồn:
 Yêu cầu đầu ra:
 - 'pattern': Lệnh/mẫu nghi ngờ.
 - 'description': Giải thích bằng TIẾNG VIỆT lý do nghi ngờ.
-- 'severity': 'Low', 'Medium', hoặc 'High'.
+- 'severity': 'Low' (Thấp), 'Medium' (Trung bình), hoặc 'High' (Cao).
 - 'lineNumber': Số dòng tìm thấy mẫu.`,
 });
 

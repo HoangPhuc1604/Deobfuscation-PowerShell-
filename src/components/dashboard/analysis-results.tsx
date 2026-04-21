@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from 'react';
@@ -38,27 +37,18 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
   }
 
   const getThreatColor = (level: string) => {
-    switch (level) {
-      case 'Critical':
-      case 'Nghiêm trọng': return 'text-destructive border-destructive bg-destructive/10';
-      case 'High':
-      case 'Cao': return 'text-orange-500 border-orange-500 bg-orange-500/10';
-      case 'Medium':
-      case 'Trung bình': return 'text-yellow-500 border-yellow-500 bg-yellow-500/10';
-      default: return 'text-accent border-accent bg-accent/10';
-    }
+    const l = level.toLowerCase();
+    if (l === 'critical' || l === 'nghiêm trọng') return 'text-destructive border-destructive bg-destructive/10';
+    if (l === 'high' || l === 'cao') return 'text-orange-500 border-orange-500 bg-orange-500/10';
+    if (l === 'medium' || l === 'trung bình') return 'text-yellow-500 border-yellow-500 bg-yellow-500/10';
+    return 'text-accent border-accent bg-accent/10';
   };
 
   const getThreatIcon = (level: string) => {
-    switch (level) {
-      case 'Critical':
-      case 'Nghiêm trọng':
-      case 'High':
-      case 'Cao': return <AlertTriangle className="w-6 h-6" />;
-      case 'Medium':
-      case 'Trung bình': return <AlertCircle className="w-6 h-6" />;
-      default: return <ShieldCheck className="w-6 h-6" />;
-    }
+    const l = level.toLowerCase();
+    if (l === 'critical' || l === 'nghiêm trọng' || l === 'high' || l === 'cao') return <AlertTriangle className="w-6 h-6" />;
+    if (l === 'medium' || l === 'trung bình') return <AlertCircle className="w-6 h-6" />;
+    return <ShieldCheck className="w-6 h-6" />;
   };
 
   const translateThreatLevel = (level: string) => {
@@ -85,7 +75,7 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
       {/* Threat Summary */}
       <Card className="md:col-span-4 border-primary/20 bg-card overflow-hidden">
         <CardHeader className="border-b border-border/50 bg-muted/10 py-3">
-          <CardTitle className="text-xs font-bold flex items-center gap-2 uppercase tracking-widest">
+          <CardTitle className="text-xs font-bold flex items-center gap-2 uppercase tracking-widest text-foreground">
             <Zap className="w-4 h-4 text-primary" />
             Đánh giá nguy cơ
           </CardTitle>
@@ -115,7 +105,7 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
       {/* Identified Patterns */}
       <Card className="md:col-span-8 border-primary/20 bg-card">
         <CardHeader className="border-b border-border/50 bg-muted/10 py-3">
-          <CardTitle className="text-xs font-bold flex items-center gap-2 uppercase tracking-widest">
+          <CardTitle className="text-xs font-bold flex items-center gap-2 uppercase tracking-widest text-foreground">
             <AlertCircle className="w-4 h-4 text-accent" />
             Dấu hiệu nghi ngờ ({patterns.length})
           </CardTitle>

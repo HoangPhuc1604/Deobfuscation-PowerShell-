@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useRef } from 'react';
@@ -19,6 +18,7 @@ import {
   Loader2
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Toaster } from "@/components/ui/toaster";
 import type { IdentifySuspiciousPatternsOutput } from "@/ai/flows/identify-suspicious-patterns";
 import type { AssessThreatLikelihoodOutput } from "@/ai/flows/assess-threat-likelihood";
 
@@ -54,12 +54,13 @@ export default function ScriptUnveilDashboard() {
       setThreat(threatAssessment);
 
       toast({ title: "Phân tích hoàn tất", description: "Mã nguồn đã được xử lý và phân tích thành công." });
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
+      const isUnavailable = error?.message?.includes('503') || error?.message?.includes('high demand');
       toast({ 
         variant: "destructive", 
-        title: "Xử lý thất bại", 
-        description: "Đã xảy ra lỗi trong quá trình phân tích AI. Vui lòng thử lại." 
+        title: isUnavailable ? "AI đang bận" : "Xử lý thất bại", 
+        description: isUnavailable ? "Hệ thống AI đang quá tải. Vui lòng thử lại sau vài giây." : "Đã xảy ra lỗi trong quá trình phân tích AI." 
       });
     } finally {
       setIsProcessing(false);
@@ -76,7 +77,6 @@ export default function ScriptUnveilDashboard() {
       toast({ title: "Đã tải tệp lên", description: `Tệp ${file.name} đã được tải thành công.` });
     };
     reader.readAsText(file);
-    // Reset input để có thể tải lên cùng một tệp sau khi xóa
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
@@ -104,6 +104,7 @@ export default function ScriptUnveilDashboard() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <Toaster />
       {/* Navbar */}
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
