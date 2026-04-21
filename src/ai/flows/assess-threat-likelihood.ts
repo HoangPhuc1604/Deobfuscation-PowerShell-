@@ -1,8 +1,6 @@
 'use server';
 /**
- * @fileOverview Luồng Genkit đánh giá khả năng đe dọa của kịch bản PowerShell.
- *
- * - assessThreatLikelihood - Hàm chính để đánh giá mức độ nguy hiểm.
+ * @fileOverview Luồng Genkit đánh giá khả năng đe dọa chuyên sâu (Phiên bản PRO).
  */
 
 import {ai} from '@/ai/genkit';
@@ -17,6 +15,7 @@ export type AssessThreatLikelihoodInput = z.infer<typeof AssessThreatLikelihoodI
 const AssessThreatLikelihoodOutputSchema = z.object({
   threatLikelihood: z.enum(['Low', 'Medium', 'High', 'Critical']).describe('Mức độ đe dọa.'),
   explanation: z.string().describe('Lời giải thích bằng tiếng Việt.'),
+  recommendations: z.array(z.string()).describe('Các khuyến nghị bảo mật.'),
 });
 export type AssessThreatLikelihoodOutput = z.infer<typeof AssessThreatLikelihoodOutputSchema>;
 
@@ -28,20 +27,21 @@ const prompt = ai.definePrompt({
   name: 'assessThreatLikelihoodPrompt',
   input: {schema: AssessThreatLikelihoodInputSchema},
   output: {schema: AssessThreatLikelihoodOutputSchema},
-  prompt: `Bạn là một chuyên gia phân tích an ninh mạng cấp cao. Hãy đánh giá khả năng gây đe dọa của tệp PowerShell sau dựa trên các mẫu nghi ngờ đã xác định.
+  prompt: `Bạn là chuyên gia săn lùng mối đe dọa (Threat Hunter). Hãy đánh giá rủi ro tổng thể của kịch bản PowerShell này.
 
-Mã nguồn PowerShell:
+Mã nguồn:
 \`\`\`powershell
 {{{deobfuscatedScript}}}
 \`\`\`
 
-Các mẫu nghi ngờ:
+Các mẫu đã xác định:
 {{#each identifiedPatterns}}- {{{this}}}
 {{/each}}
 
 Nhiệm vụ:
-1. Xác định mức độ đe dọa: 'Low' (Thấp), 'Medium' (Trung bình), 'High' (Cao), 'Critical' (Nghiêm trọng).
-2. Cung cấp lời giải thích chi tiết bằng TIẾNG VIỆT, tham chiếu cụ thể đến các mẫu đã xác định.`,
+1. Xác định 'threatLikelihood': Thấp (Low), Trung bình (Medium), Cao (High), Nghiêm trọng (Critical).
+2. Viết 'explanation' chi tiết bằng TIẾNG VIỆT về hành vi độc hại dự kiến.
+3. Đưa ra 'recommendations' cụ thể để ứng phó sự cố.`,
 });
 
 const assessThreatLikelihoodFlow = ai.defineFlow(

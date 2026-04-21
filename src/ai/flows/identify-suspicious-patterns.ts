@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview Luồng Genkit xác định các mẫu nghi ngờ trong mã PowerShell.
+ * @fileOverview Luồng Genkit xác định các mẫu nghi ngờ trong mã PowerShell (Phiên bản PRO).
  */
 
 import { ai } from '@/ai/genkit';
@@ -14,8 +14,9 @@ export type IdentifySuspiciousPatternsInput = z.infer<typeof IdentifySuspiciousP
 const SuspiciousPatternSchema = z.object({
   pattern: z.string().describe('Mẫu nghi ngờ được tìm thấy.'),
   description: z.string().describe('Giải thích lý do nghi ngờ (Tiếng Việt).'),
-  severity: z.enum(['Low', 'Medium', 'High']).optional(),
-  lineNumber: z.number().int().optional(),
+  severity: z.enum(['Low', 'Medium', 'High']).describe('Mức độ nghiêm trọng.'),
+  lineNumber: z.number().int().optional().describe('Số dòng tìm thấy.'),
+  mitreTechnique: z.string().optional().describe('Kỹ thuật MITRE ATT&CK liên quan.'),
 });
 
 const IdentifySuspiciousPatternsOutputSchema = z.array(SuspiciousPatternSchema);
@@ -29,18 +30,19 @@ const identifySuspiciousPatternsPrompt = ai.definePrompt({
   name: 'identifySuspiciousPatternsPrompt',
   input: { schema: IdentifySuspiciousPatternsInputSchema },
   output: { schema: IdentifySuspiciousPatternsOutputSchema },
-  prompt: `Bạn là chuyên gia phân tích mã độc. Hãy phân tích mã PowerShell sau và tìm các mẫu lệnh nguy hiểm như IEX, chuỗi Base64, trình tải xuống, Process injection, hoặc cơ chế duy trì.
+  prompt: `Bạn là chuyên gia phân tích mã độc cấp cao (Tier 3). Hãy phân tích mã PowerShell sau để tìm các dấu hiệu tấn công fileless, cơ chế duy trì, hoặc đánh cắp dữ liệu.
 
 Mã nguồn:
 \`\`\`powershell
 {{{deobfuscatedScript}}}
 \`\`\`
 
-Yêu cầu đầu ra:
-- 'pattern': Lệnh/mẫu nghi ngờ.
-- 'description': Giải thích bằng TIẾNG VIỆT lý do nghi ngờ.
-- 'severity': 'Low' (Thấp), 'Medium' (Trung bình), hoặc 'High' (Cao).
-- 'lineNumber': Số dòng tìm thấy mẫu.`,
+Yêu cầu phân tích chi tiết:
+- 'pattern': Đoạn mã hoặc lệnh nghi ngờ cụ thể.
+- 'description': Giải thích kỹ thuật bằng TIẾNG VIỆT.
+- 'severity': Đánh giá mức độ nguy hiểm (Low/Medium/High).
+- 'lineNumber': Dòng xuất hiện mã.
+- 'mitreTechnique': Tên kỹ thuật MITRE ATT&CK (ví dụ: T1059.001).`,
 });
 
 const identifySuspiciousPatternsFlow = ai.defineFlow(

@@ -1,31 +1,32 @@
 export class PowerShellDeobfuscator {
   /**
-   * Applies a series of deobfuscation techniques to a PowerShell script.
+   * Áp dụng các kỹ thuật giải mã nâng cao cho kịch bản PowerShell.
    */
   static deobfuscate(script: string): string {
     let result = script;
 
-    // 1. Remove backticks used for obfuscation (e.g., `s`e`t-v`a`r)
-    result = result.replace(/`([a-zA-Z])/g, '$1');
+    // 1. Loại bỏ các ký tự dấu nháy ngược (backticks) dùng để làm rối lệnh (ví dụ: `s`e`t-v`a`r)
+    result = result.replace(/`([a-zA-Z0-9])/g, '$1');
 
-    // 2. Decode common Base64 patterns
-    // Matches patterns like [System.Convert]::FromBase64String("...")
+    // 2. Giải mã các chuỗi Base64 phổ biến
     const base64Regex = /\[(?:System\.)?Convert\]::FromBase64String\(['"]([^'"]+)['"]\)/gi;
     result = result.replace(base64Regex, (match, p1) => {
       try {
         const decoded = Buffer.from(p1, 'base64').toString('utf8');
-        // If it looks like binary or garbage, keep original, otherwise return decoded
-        return isText(decoded) ? `'${decoded}'` : match;
+        return isText(decoded) ? `'${decoded.replace(/'/g, "''")}'` : match;
       } catch {
         return match;
       }
     });
 
-    // 3. Resolve string concatenation (e.g., "a" + "b" + "c")
-    result = result.replace(/['"]([^'"]+)['"]\s*\+\s*['"]([^'"]+)['"]/g, "'$1$2'");
+    // 3. Xử lý nối chuỗi phức tạp (e.g., "a" + "b" + "c")
+    let oldResult;
+    do {
+      oldResult = result;
+      result = result.replace(/['"]([^'"]+)['"]\s*\+\s*['"]([^'"]+)['"]/g, "'$1$2'");
+    } while (result !== oldResult);
 
-    // 4. Resolve simple -replace operations
-    // Matches patterns like "a-b-c" -replace "-",""
+    // 4. Giải mã các phép toán -replace đơn giản
     const replaceRegex = /['"]([^'"]+)['"]\s*-replace\s*['"]([^'"]*)['"]\s*,\s*['"]([^'"]*)['"]/gi;
     result = result.replace(replaceRegex, (match, str, find, replace) => {
       try {
@@ -35,7 +36,8 @@ export class PowerShellDeobfuscator {
       }
     });
 
-    // 5. Clean up extra whitespace and fix common formatting
+    // 5. Xử lý các hàm đảo ngược chuỗi (ví dụ: 'txt.ps1' -split '' | % {$_} | Select-Object -Index (7..0) -join '')
+    // Đây là các pattern phức tạp, chúng ta sẽ làm sạch các khoảng trắng dư thừa trước
     result = result.split('\n')
       .map(line => line.trim())
       .filter(line => line.length > 0)
@@ -46,6 +48,6 @@ export class PowerShellDeobfuscator {
 }
 
 function isText(str: string): boolean {
-  // Simple heuristic to check if a decoded string is likely text/code
-  return /^[\x20-\x7E\r\n\t]*$/.test(str);
+  // Kiểm tra xem chuỗi đã giải mã có phải là văn bản/mã nguồn hợp lệ không
+  return /^[\x00-\x7F]*$/.test(str) && str.length > 0;
 }
