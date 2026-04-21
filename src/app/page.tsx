@@ -56,11 +56,11 @@ export default function ScriptUnveilDashboard() {
       toast({ title: "Phân tích hoàn tất", description: "Mã nguồn đã được xử lý và phân tích thành công." });
     } catch (error: any) {
       console.error(error);
-      const isUnavailable = error?.message?.includes('503') || error?.message?.includes('high demand');
+      const isUnavailable = error?.message?.includes('503') || error?.message?.includes('high demand') || error?.message?.includes('404');
       toast({ 
         variant: "destructive", 
-        title: isUnavailable ? "AI đang bận" : "Xử lý thất bại", 
-        description: isUnavailable ? "Hệ thống AI đang quá tải. Vui lòng thử lại sau vài giây." : "Đã xảy ra lỗi trong quá trình phân tích AI." 
+        title: isUnavailable ? "AI đang bận hoặc lỗi kết nối" : "Xử lý thất bại", 
+        description: isUnavailable ? "Hệ thống AI đang quá tải hoặc gặp sự cố kết nối. Vui lòng thử lại sau vài giây." : "Đã xảy ra lỗi trong quá trình phân tích AI." 
       });
     } finally {
       setIsProcessing(false);
@@ -112,10 +112,10 @@ export default function ScriptUnveilDashboard() {
               <ShieldCheck className="w-6 h-6 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="text-xl font-bold font-headline tracking-tighter text-foreground">
+              <h1 className="text-xl font-bold font-headline tracking-tighter text-foreground uppercase">
                 Nguyễn Thành <span className="text-primary">Nam</span>
               </h1>
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium">Phân tích PowerShell Thông minh</p>
+              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium">Hệ thống Phân tích PowerShell</p>
             </div>
           </div>
           <div className="hidden md:flex items-center space-x-6">
