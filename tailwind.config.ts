@@ -11,8 +11,8 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
-        code: ['monospace'],
+        headline: ['Space Grotesk', 'sans-serif'],
+        code: ['Source Code Pro', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -88,10 +88,15 @@ export default {
             height: '0',
           },
         },
+        pulseHighlight: {
+          '0%, 100%': { backgroundColor: 'rgba(117, 227, 255, 0.1)', borderColor: 'rgba(117, 227, 255, 0.4)' },
+          '50%': { backgroundColor: 'rgba(117, 227, 255, 0.25)', borderColor: 'rgba(117, 227, 255, 0.8)' },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'pulse-highlight': 'pulseHighlight 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
     },
   },
