@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ScriptUnveil | Giải mã & Phân tích PowerShell',
+  title: 'Nguyễn Thành Nam | Giải mã & Phân tích PowerShell',
   description: 'Tự động giải mã các tệp tin PowerShell để phát hiện mã độc fileless bằng AI tiên tiến.',
 };
 

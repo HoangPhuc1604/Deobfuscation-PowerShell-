@@ -105,7 +105,6 @@ export default function ScriptUnveilDashboard() {
   return (
     <div className="flex flex-col min-h-screen">
       <Toaster />
-      {/* Navbar */}
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center space-x-3 group">
@@ -114,7 +113,7 @@ export default function ScriptUnveilDashboard() {
             </div>
             <div>
               <h1 className="text-xl font-bold font-headline tracking-tighter text-foreground">
-                Script<span className="text-primary">Unveil</span>
+                Nguyễn Thành <span className="text-primary">Nam</span>
               </h1>
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium">Phân tích PowerShell Thông minh</p>
             </div>
@@ -134,7 +133,6 @@ export default function ScriptUnveilDashboard() {
       </header>
 
       <main className="flex-1 container mx-auto px-6 py-8 space-y-8">
-        {/* Control Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-muted/20 p-4 rounded-2xl border border-primary/10">
           <div className="flex items-center space-x-3">
             <input 
@@ -189,7 +187,6 @@ export default function ScriptUnveilDashboard() {
           </div>
         </div>
 
-        {/* Workspace Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 min-h-[500px]">
           <CodeEditor
             label="Mã nguồn gốc (Đã làm rối)"
@@ -226,7 +223,6 @@ export default function ScriptUnveilDashboard() {
           </div>
         </div>
 
-        {/* AI Analysis Panel */}
         <section className="space-y-4">
           <div className="flex items-center gap-2">
             <Zap className="w-5 h-5 text-primary" />
@@ -236,11 +232,10 @@ export default function ScriptUnveilDashboard() {
         </section>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-border/60 py-8 bg-muted/10">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-muted-foreground text-xs font-medium uppercase tracking-tighter">
-            © 2024 SCRIPTUNVEIL SECURE ANALYTICS. HỆ THỐNG PHÒNG THỦ FILELESS.
+            © 2024 NGUYỄN THÀNH NAM SECURE ANALYTICS. HỆ THỐNG PHÒNG THỦ FILELESS.
           </div>
           <div className="flex items-center space-x-6 text-xs font-bold font-headline uppercase tracking-widest text-muted-foreground">
             <a href="#" className="hover:text-primary transition-colors">Tài liệu</a>
