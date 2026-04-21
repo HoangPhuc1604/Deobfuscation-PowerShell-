@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ScriptUnveil | PowerShell Deobfuscation & Analysis',
-  description: 'Automated PowerShell script deobfuscation for fileless malware detection using advanced GenAI analysis.',
+  title: 'ScriptUnveil | Giải mã & Phân tích PowerShell',
+  description: 'Tự động giải mã các tệp tin PowerShell để phát hiện mã độc fileless bằng AI tiên tiến.',
 };
 
 export default function RootLayout({
@@ -12,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="vi" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

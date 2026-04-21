@@ -3,7 +3,7 @@
 import React from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AlertCircle, AlertTriangle, ShieldCheck, Shield, Zap, Info } from "lucide-react";
+import { AlertCircle, AlertTriangle, ShieldCheck, Shield, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { IdentifySuspiciousPatternsOutput } from "@/ai/flows/identify-suspicious-patterns";
 import type { AssessThreatLikelihoodOutput } from "@/ai/flows/assess-threat-likelihood";
@@ -29,8 +29,8 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
       <Card className="border-dashed border-muted bg-transparent">
         <CardContent className="flex flex-col items-center justify-center py-12 text-muted-foreground">
           <Shield className="w-12 h-12 mb-4 opacity-20" />
-          <p className="font-headline text-lg">Awaiting Script Analysis</p>
-          <p className="text-sm">Upload or paste a PowerShell script to begin deobfuscation.</p>
+          <p className="font-headline text-lg">Đang chờ phân tích mã nguồn</p>
+          <p className="text-sm">Tải lên hoặc dán tệp PowerShell để bắt đầu giải mã.</p>
         </CardContent>
       </Card>
     );
@@ -38,19 +38,44 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
 
   const getThreatColor = (level: string) => {
     switch (level) {
-      case 'Critical': return 'text-destructive border-destructive bg-destructive/10';
-      case 'High': return 'text-orange-500 border-orange-500 bg-orange-500/10';
-      case 'Medium': return 'text-yellow-500 border-yellow-500 bg-yellow-500/10';
+      case 'Critical':
+      case 'Nghiêm trọng': return 'text-destructive border-destructive bg-destructive/10';
+      case 'High':
+      case 'Cao': return 'text-orange-500 border-orange-500 bg-orange-500/10';
+      case 'Medium':
+      case 'Trung bình': return 'text-yellow-500 border-yellow-500 bg-yellow-500/10';
       default: return 'text-accent border-accent bg-accent/10';
     }
   };
 
   const getThreatIcon = (level: string) => {
     switch (level) {
-      case 'Critical': return <AlertTriangle className="w-6 h-6" />;
-      case 'High': return <AlertTriangle className="w-6 h-6" />;
-      case 'Medium': return <AlertCircle className="w-6 h-6" />;
+      case 'Critical':
+      case 'Nghiêm trọng':
+      case 'High':
+      case 'Cao': return <AlertTriangle className="w-6 h-6" />;
+      case 'Medium':
+      case 'Trung bình': return <AlertCircle className="w-6 h-6" />;
       default: return <ShieldCheck className="w-6 h-6" />;
+    }
+  };
+
+  const translateThreatLevel = (level: string) => {
+    switch (level) {
+      case 'Critical': return 'Nghiêm trọng';
+      case 'High': return 'Cao';
+      case 'Medium': return 'Trung bình';
+      case 'Low': return 'Thấp';
+      default: return level;
+    }
+  };
+
+  const translateSeverity = (severity?: string) => {
+    switch (severity) {
+      case 'High': return 'Cao';
+      case 'Medium': return 'Trung bình';
+      case 'Low': return 'Thấp';
+      default: return severity || '-';
     }
   };
 
@@ -61,7 +86,7 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
         <CardHeader className="border-b border-border/50 bg-muted/10">
           <CardTitle className="text-sm font-bold flex items-center gap-2">
             <Zap className="w-4 h-4 text-primary" />
-            THREAT ASSESSMENT
+            ĐÁNH GIÁ MỐI ĐE DỌA
           </CardTitle>
         </CardHeader>
         <CardContent className="pt-6">
@@ -73,8 +98,8 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
               )}>
                 {getThreatIcon(threat.threatLikelihood)}
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-tighter opacity-70">Likelihood</div>
-                  <div className="text-xl font-headline font-bold leading-none">{threat.threatLikelihood}</div>
+                  <div className="text-xs font-bold uppercase tracking-tighter opacity-70">Khả năng</div>
+                  <div className="text-xl font-headline font-bold leading-none">{translateThreatLevel(threat.threatLikelihood)}</div>
                 </div>
               </div>
               <div className="text-sm text-muted-foreground leading-relaxed italic">
@@ -90,7 +115,7 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
         <CardHeader className="border-b border-border/50 bg-muted/10">
           <CardTitle className="text-sm font-bold flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-accent" />
-            SUSPICIOUS PATTERNS ({patterns.length})
+            CÁC MẪU NGHI NGỜ ({patterns.length})
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
@@ -98,10 +123,10 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
             <table className="w-full text-sm">
               <thead className="bg-muted/50 sticky top-0 text-left text-xs text-muted-foreground uppercase tracking-wider">
                 <tr>
-                  <th className="px-4 py-3">Pattern</th>
-                  <th className="px-4 py-3">Severity</th>
-                  <th className="px-4 py-3">Line</th>
-                  <th className="px-4 py-3">Description</th>
+                  <th className="px-4 py-3">Mẫu</th>
+                  <th className="px-4 py-3">Mức độ</th>
+                  <th className="px-4 py-3">Dòng</th>
+                  <th className="px-4 py-3">Mô tả</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -114,7 +139,7 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
                         p.severity === 'High' ? 'border-destructive text-destructive' :
                         p.severity === 'Medium' ? 'border-orange-500 text-orange-500' : 'border-accent text-accent'
                       )}>
-                        {p.severity}
+                        {translateSeverity(p.severity)}
                       </Badge>
                     </td>
                     <td className="px-4 py-3 text-muted-foreground tabular-nums">{p.lineNumber || '-'}</td>
@@ -123,7 +148,7 @@ export function AnalysisResults({ patterns, threat, isLoading }: AnalysisResults
                 )) : (
                   <tr>
                     <td colSpan={4} className="px-4 py-8 text-center text-muted-foreground">
-                      No suspicious patterns identified.
+                      Không tìm thấy mẫu nghi ngờ nào.
                     </td>
                   </tr>
                 )}

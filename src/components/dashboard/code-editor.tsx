@@ -22,15 +22,12 @@ export function CodeEditor({
 }: CodeEditorProps) {
   
   // Simple "highlighting" by wrapping matches in spans if readOnly
-  // For a real app, use PrismJS or Monaco. Here we prioritize the "Cyber" look.
   const renderContent = () => {
     if (!readOnly || highlightPatterns.length === 0) {
       return value;
     }
 
     let highlighted = value;
-    // Note: This is a basic replacement and might overlap. 
-    // In a production app, use a proper AST or highlighting library.
     highlightPatterns.forEach((p, idx) => {
       const severityClass = p.severity === 'High' ? 'bg-destructive/20 border-destructive/50' : 
                           p.severity === 'Medium' ? 'bg-orange-500/20 border-orange-500/50' : 

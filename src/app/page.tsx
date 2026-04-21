@@ -13,7 +13,6 @@ import {
   FileUp, 
   Download, 
   Play, 
-  ChevronRight, 
   ShieldCheck,
   Zap,
   Loader2
@@ -32,7 +31,7 @@ export default function ScriptUnveilDashboard() {
 
   const handleDeobfuscate = async () => {
     if (!originalScript.trim()) {
-      toast({ title: "No Script Detected", description: "Please paste or upload a PowerShell script first." });
+      toast({ title: "Không tìm thấy mã nguồn", description: "Vui lòng dán hoặc tải lên tệp PowerShell trước." });
       return;
     }
 
@@ -52,13 +51,13 @@ export default function ScriptUnveilDashboard() {
       });
       setThreat(threatAssessment);
 
-      toast({ title: "Analysis Complete", description: "Script successfully processed and analyzed." });
+      toast({ title: "Phân tích hoàn tất", description: "Mã nguồn đã được xử lý và phân tích thành công." });
     } catch (error) {
       console.error(error);
       toast({ 
         variant: "destructive", 
-        title: "Processing Failed", 
-        description: "An error occurred during AI analysis. Please try again." 
+        title: "Xử lý thất bại", 
+        description: "Đã xảy ra lỗi trong quá trình phân tích AI. Vui lòng thử lại." 
       });
     } finally {
       setIsProcessing(false);
@@ -107,18 +106,18 @@ export default function ScriptUnveilDashboard() {
               <h1 className="text-xl font-bold font-headline tracking-tighter text-foreground">
                 Script<span className="text-primary">Unveil</span>
               </h1>
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium">PowerShell Defense Intelligence</p>
+              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium">Phòng thủ PowerShell Thông minh</p>
             </div>
           </div>
           <div className="hidden md:flex items-center space-x-6">
             <nav className="flex space-x-4">
-              <Button variant="ghost" size="sm" className="text-xs font-headline hover:text-primary">DASHBOARD</Button>
-              <Button variant="ghost" size="sm" className="text-xs font-headline hover:text-primary">HISTORY</Button>
-              <Button variant="ghost" size="sm" className="text-xs font-headline hover:text-primary">SETTINGS</Button>
+              <Button variant="ghost" size="sm" className="text-xs font-headline hover:text-primary">BẢNG ĐIỀU KHIỂN</Button>
+              <Button variant="ghost" size="sm" className="text-xs font-headline hover:text-primary">LỊCH SỬ</Button>
+              <Button variant="ghost" size="sm" className="text-xs font-headline hover:text-primary">CÀI ĐẶT</Button>
             </nav>
             <div className="h-6 w-px bg-border" />
             <Button size="sm" className="bg-primary text-primary-foreground font-headline hover:opacity-90">
-              UPGRADE PRO
+              NÂNG CẤP PRO
             </Button>
           </div>
         </div>
@@ -132,12 +131,12 @@ export default function ScriptUnveilDashboard() {
               <input type="file" className="hidden" accept=".ps1,.txt" onChange={handleFileUpload} />
               <Button variant="outline" className="gap-2 border-primary/20 hover:border-primary">
                 <FileUp className="w-4 h-4" />
-                Upload Script
+                Tải lên mã nguồn
               </Button>
             </label>
             <Button variant="ghost" onClick={handleClear} className="gap-2 text-muted-foreground hover:text-destructive">
               <Trash2 className="w-4 h-4" />
-              Clear
+              Xóa
             </Button>
           </div>
           
@@ -151,12 +150,12 @@ export default function ScriptUnveilDashboard() {
               {isProcessing ? (
                 <>
                   <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                  ANALYZING...
+                  ĐANG PHÂN TÍCH...
                 </>
               ) : (
                 <>
                   <Play className="w-5 h-5 mr-2 fill-current" />
-                  DEOBFUSCATE & ANALYZE
+                  GIẢI MÃ & PHÂN TÍCH
                 </>
               )}
             </Button>
@@ -167,7 +166,7 @@ export default function ScriptUnveilDashboard() {
               className="border-primary/20 hover:bg-primary/10"
             >
               <Download className="w-4 h-4 mr-2" />
-              Export
+              Xuất tệp
             </Button>
           </div>
         </div>
@@ -175,14 +174,14 @@ export default function ScriptUnveilDashboard() {
         {/* Workspace Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 min-h-[500px]">
           <CodeEditor
-            label="Original Obfuscated Script"
-            placeholder="Paste your malicious PowerShell script here..."
+            label="Mã nguồn gốc (đã làm rối)"
+            placeholder="Dán mã nguồn PowerShell nghi ngờ vào đây..."
             value={originalScript}
             onChange={setOriginalScript}
           />
           <div className="relative group">
             <CodeEditor
-              label="Deobfuscated Source Code"
+              label="Mã nguồn sau khi giải mã"
               value={deobfuscatedScript}
               readOnly
               highlightPatterns={patterns}
@@ -192,7 +191,7 @@ export default function ScriptUnveilDashboard() {
                 <div className="text-center p-6 max-w-xs">
                   <Terminal className="w-12 h-12 mx-auto mb-4 text-muted-foreground opacity-30" />
                   <p className="text-muted-foreground text-sm">
-                    Processed results will appear here after analysis.
+                    Kết quả xử lý sẽ xuất hiện tại đây sau khi phân tích.
                   </p>
                 </div>
               </div>
@@ -201,8 +200,8 @@ export default function ScriptUnveilDashboard() {
               <div className="absolute inset-0 flex items-center justify-center bg-background/60 backdrop-blur-md rounded-lg z-10">
                 <div className="text-center">
                   <Loader2 className="w-12 h-12 mx-auto mb-4 text-primary animate-spin" />
-                  <p className="font-headline text-lg font-bold animate-pulse">UNVEILING CODE...</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest mt-2">Applying deobfuscation algorithms</p>
+                  <p className="font-headline text-lg font-bold animate-pulse">ĐANG GIẢI MÃ...</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-widest mt-2">Áp dụng các thuật toán giải mã</p>
                 </div>
               </div>
             )}
@@ -213,7 +212,7 @@ export default function ScriptUnveilDashboard() {
         <section className="space-y-4">
           <div className="flex items-center gap-2">
             <Zap className="w-5 h-5 text-primary" />
-            <h2 className="text-xl font-headline font-bold">AI Intelligence Insights</h2>
+            <h2 className="text-xl font-headline font-bold">Thông tin chi tiết từ AI</h2>
           </div>
           <AnalysisResults patterns={patterns} threat={threat} isLoading={isProcessing} />
         </section>
@@ -223,12 +222,12 @@ export default function ScriptUnveilDashboard() {
       <footer className="border-t border-border/60 py-8 bg-muted/10">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-muted-foreground text-xs font-medium">
-            © 2024 SCRIPTUNVEIL SECURE ANALYTICS. ALL RIGHTS RESERVED.
+            © 2024 SCRIPTUNVEIL SECURE ANALYTICS. BẢO LƯU MỌI QUYỀN.
           </div>
           <div className="flex items-center space-x-6 text-xs font-bold font-headline uppercase tracking-widest text-muted-foreground">
-            <a href="#" className="hover:text-primary transition-colors">Documentation</a>
-            <a href="#" className="hover:text-primary transition-colors">API Access</a>
-            <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-primary transition-colors">Tài liệu</a>
+            <a href="#" className="hover:text-primary transition-colors">Truy cập API</a>
+            <a href="#" className="hover:text-primary transition-colors">Chính sách bảo mật</a>
           </div>
         </div>
       </footer>

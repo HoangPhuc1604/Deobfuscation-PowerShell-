@@ -34,34 +34,34 @@ const identifySuspiciousPatternsPrompt = ai.definePrompt({
   name: 'identifySuspiciousPatternsPrompt',
   input: { schema: IdentifySuspiciousPatternsInputSchema },
   output: { schema: IdentifySuspiciousPatternsOutputSchema },
-  prompt: `You are a highly skilled cybersecurity analyst specializing in PowerShell malware detection. Your task is to analyze the provided deobfuscated PowerShell script and identify any suspicious patterns, commands, or potentially malicious function calls.
+  prompt: `Bạn là một chuyên gia phân tích an ninh mạng có kỹ năng cao chuyên về phát hiện mã độc PowerShell. Nhiệm vụ của bạn là phân tích mã nguồn PowerShell đã được giải mã được cung cấp và xác định bất kỳ mẫu, lệnh hoặc lời gọi hàm nào có khả năng gây nguy hiểm.
 
-Focus on common PowerShell obfuscation techniques and malicious behaviors, such as:
-- Use of invoke-expression (IEX), invoke-command (ICM), invoke-script, invoke-shellcode
-- Obfuscated strings, base64 encoded strings
-- Downloaders (e.g., WebClient.DownloadFile, BITSAdmin, certutil)
-- Process injection techniques
-- Persistence mechanisms (e.g., registry modification, scheduled tasks)
-- Credential harvesting
-- Anti-forensic techniques
-- Reflective DLL injection
-- Use of WMI, COM objects for malicious purposes
-- Common command-and-control communication patterns
+Tập trung vào các kỹ thuật làm rối mã PowerShell phổ biến và các hành vi độc hại như:
+- Sử dụng invoke-expression (IEX), invoke-command (ICM), invoke-script, invoke-shellcode
+- Chuỗi ký tự được làm rối, chuỗi mã hóa base64
+- Trình tải xuống (ví dụ: WebClient.DownloadFile, BITSAdmin, certutil)
+- Kỹ thuật tiêm tiến trình (Process injection)
+- Cơ chế duy trì (ví dụ: sửa đổi registry, scheduled tasks)
+- Thu thập thông tin đăng nhập (Credential harvesting)
+- Kỹ thuật chống giám định (Anti-forensic)
+- Tiêm Reflective DLL
+- Sử dụng WMI, đối tượng COM cho mục đích xấu
+- Các mẫu giao tiếp lệnh và điều khiển (C2) phổ biến
 
-For each suspicious element identified, provide:
-1.  'pattern': The exact suspicious text, command, or function call found.
-2.  'description': A brief explanation of why this pattern is considered suspicious or indicative of malicious activity.
-3.  'severity': Assign a severity level: 'Low', 'Medium', or 'High' based on the potential impact and likelihood of it being malicious.
-4.  'lineNumber': The line number in the script where this pattern was found (if applicable).
+Đối với mỗi yếu tố nghi ngờ được xác định, hãy cung cấp bằng TIẾNG VIỆT:
+1. 'pattern': Văn bản, lệnh hoặc lời gọi hàm nghi ngờ chính xác được tìm thấy.
+2. 'description': Một lời giải thích ngắn gọn bằng TIẾNG VIỆT về lý do tại sao mẫu này được coi là nghi ngờ hoặc dấu hiệu của hoạt động độc hại.
+3. 'severity': Chỉ định mức độ nghiêm trọng: 'Low', 'Medium', hoặc 'High' dựa trên tác động tiềm tàng.
+4. 'lineNumber': Số dòng trong kịch bản nơi tìm thấy mẫu này.
 
-If no suspicious patterns are found, return an empty array.
+Nếu không tìm thấy mẫu nghi ngờ nào, hãy trả về một mảng trống.
 
-Here is the deobfuscated PowerShell script for analysis:
+Mã nguồn PowerShell để phân tích:
 \`\`\`powershell
 {{{deobfuscatedScript}}}
 \`\`\`
 
-Return your findings as a JSON array of objects, conforming to the following schema:
+Trả về kết quả dưới dạng mảng đối tượng JSON, khớp với lược đồ sau (mô tả phải bằng TIẾNG VIỆT):
 \`\`\`json
 {{jsonSchema output}}
 \`\`\`

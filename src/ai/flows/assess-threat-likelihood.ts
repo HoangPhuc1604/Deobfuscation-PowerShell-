@@ -30,25 +30,25 @@ const prompt = ai.definePrompt({
   name: 'assessThreatLikelihoodPrompt',
   input: {schema: AssessThreatLikelihoodInputSchema},
   output: {schema: AssessThreatLikelihoodOutputSchema},
-  prompt: `You are a highly experienced cybersecurity analyst specializing in fileless malware detection and PowerShell script analysis. Your task is to assess the threat likelihood of a given deobfuscated PowerShell script based on identified suspicious patterns.
+  prompt: `Bạn là một chuyên gia phân tích an ninh mạng cấp cao chuyên về phát hiện mã độc fileless và phân tích kịch bản PowerShell. Nhiệm vụ của bạn là đánh giá khả năng gây đe dọa của một tệp PowerShell đã được giải mã dựa trên các mẫu nghi ngờ đã được xác định.
 
-Consider the following deobfuscated PowerShell script and the list of suspicious patterns found within it.
+Hãy xem xét mã nguồn PowerShell đã được giải mã và danh sách các mẫu nghi ngờ sau đây.
 
-Deobfuscated PowerShell Script:
+Mã nguồn PowerShell đã giải mã:
 \`\`\`powershell
 {{{deobfuscatedScript}}}
 \`\`\`
 
-Identified Suspicious Patterns:
+Các mẫu nghi ngờ được xác định:
 {{#each identifiedPatterns}}- {{{this}}}
 {{/each}}
 
-Based on your expert knowledge of fileless malware, common obfuscation techniques, and known malicious PowerShell behaviors:
-1.  Determine the overall threat likelihood of this script.
-2.  Provide a detailed explanation for your assessment, explicitly referencing the identified patterns, their common use in malware, and how they contribute to the overall threat level.
-3.  Assign one of the following threat likelihood categories: 'Low', 'Medium', 'High', 'Critical'.
+Dựa trên kiến thức chuyên môn của bạn về mã độc fileless, các kỹ thuật làm rối mã phổ biến và các hành vi PowerShell độc hại đã biết:
+1. Xác định mức độ đe dọa tổng thể của kịch bản này.
+2. Cung cấp một lời giải thích chi tiết bằng TIẾNG VIỆT cho đánh giá của bạn, tham chiếu cụ thể đến các mẫu đã xác định, cách chúng thường được sử dụng trong mã độc và cách chúng góp phần vào mức độ đe dọa tổng thể.
+3. Chỉ định một trong các loại khả năng đe dọa sau: 'Low', 'Medium', 'High', 'Critical'.
 
-Ensure your output is a JSON object matching the following schema.`,
+Đảm bảo đầu ra của bạn là một đối tượng JSON khớp với lược đồ được cung cấp. Lời giải thích phải bằng TIẾNG VIỆT.`,
 });
 
 const assessThreatLikelihoodFlow = ai.defineFlow(
@@ -60,7 +60,7 @@ const assessThreatLikelihoodFlow = ai.defineFlow(
   async input => {
     const {output} = await prompt(input);
     if (!output) {
-      throw new Error('Failed to get threat likelihood assessment from AI model.');
+      throw new Error('Không thể nhận đánh giá mức độ đe dọa từ mô hình AI.');
     }
     return output;
   }
